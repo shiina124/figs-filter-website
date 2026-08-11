@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visit — Fig &amp; Filter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Fig &amp; Filter</a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="catering.html">Catering</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="visit.html" aria-current="page">Visit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="nav-backdrop" id="nav-backdrop"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <h1>Visit</h1>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container visit-grid">
+        <div class="visit-main">
+          <div class="address-block">
+            <p>Fig &amp; Filter</p>
+            <p>8 Chalk Lane (corner of Weaver Street)</p>
+          </div>
+
+          <h2>Opening hours</h2>
+          <table class="hours-table">
+            <tbody>
+              <tr><th>Day</th><th>Hours</th></tr>
+              <tr><td>Monday</td><td>Closed</td></tr>
+              <tr><td>Tuesday – Friday</td><td>7:30am – 5:00pm</td></tr>
+              <tr><td>Saturday – Sunday</td><td>8:00am – 5:00pm</td></tr>
+            </tbody>
+          </table>
+          <p class="hours-note">Kitchen closes 3:30pm daily. Public holidays: check our door or email us.</p>
+
+          <h2>How to find us</h2>
+          <p>We're the corner shopfront with the deep-green window frames, halfway down Chalk Lane, with the fig tree visible through the side gate. If you can see the takeaway menu lettered on the glass, you're in the right place.</p>
+        </div>
+
+        <div class="visit-side">
+          <img src="images/storefront.jpg" alt="The Fig &amp; Filter corner shopfront with deep-green window frames and a pavement table" width="960" height="540">
+
+          <h2>Getting here</h2>
+          <ul class="getting-here">
+            <li><strong>On foot or bike:</strong> bike racks are directly outside; the courtyard has space for prams.</li>
+            <li><strong>By train:</strong> eight minutes' walk from Weaver Street station — exit toward the market, then second left.</li>
+            <li><strong>By bus:</strong> routes 14 and 62 stop at the top of Chalk Lane.</li>
+            <li><strong>By car:</strong> street parking on Weaver Street is free for the first hour; there's a paid car park behind the market, four minutes' walk.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Contact</h2>
+        <ul class="contact-list">
+          <li>Email: <a href="mailto:hello@figandfilter.example">hello@figandfilter.example</a></li>
+          <li>Phone: <a href="tel:+15550142286">(555) 014-2286</a></li>
+          <li>Catering enquiries: <a href="mailto:catering@figandfilter.example">catering@figandfilter.example</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Good to know</h2>
+        <p>The courtyard is dog-friendly; inside is not (sorry — kitchen rules). Big tables can be reserved for groups of six or more by email.</p>
+      </div>
+    </section>
+
+    <section class="cta-block">
+      <div class="container">
+        <a class="btn btn-primary" href="mailto:hello@figandfilter.example">Email us →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">Fig &amp; Filter</p>
+      <p>8 Chalk Lane (corner of Weaver Street)</p>
+      <p>Open Tuesday to Sunday, 7:30am – 5:00pm</p>
+      <p><a href="mailto:hello@figandfilter.example">hello@figandfilter.example</a></p>
+      <p><a href="tel:+15550142286">(555) 014-2286</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var toggle = document.getElementById('nav-toggle');
+      var nav = document.getElementById('site-nav');
+      var backdrop = document.getElementById('nav-backdrop');
+      function setOpen(open) {
+        if (!nav || !toggle) return;
+        nav.classList.toggle('open', open);
+        toggle.classList.toggle('open', open);
+        if (backdrop) backdrop.classList.toggle('open', open);
+        document.body.classList.toggle('no-scroll', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      }
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          setOpen(!nav.classList.contains('open'));
+        });
+        if (backdrop) {
+          backdrop.addEventListener('click', function () {
+            setOpen(false);
+          });
+        }
+        nav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            setOpen(false);
+          });
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') setOpen(false);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

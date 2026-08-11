@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu — Fig &amp; Filter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Fig &amp; Filter</a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html" aria-current="page">Menu</a></li>
+          <li><a href="catering.html">Catering</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="visit.html">Visit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="nav-backdrop" id="nav-backdrop"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <h1>Menu</h1>
+        <p class="legend">Dietary markers: (V) vegetarian · (VG) vegan · (GF) gluten-free</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container menu-layout">
+        <div class="menu-main">
+          <div class="menu-cat">
+            <h2>Coffee</h2>
+            <table class="menu-table">
+              <tbody>
+                <tr><td class="name">Espresso</td><td class="price">$3.50</td></tr>
+                <tr><td class="name">Long black</td><td class="price">$4.00</td></tr>
+                <tr><td class="name">Flat white</td><td class="price">$5.00</td></tr>
+                <tr><td class="name">Latte</td><td class="price">$5.00</td></tr>
+                <tr><td class="name">Cappuccino</td><td class="price">$5.00</td></tr>
+                <tr><td class="name">Filter of the week (ask what's on)</td><td class="price">$6.00</td></tr>
+                <tr><td class="name">Iced latte</td><td class="price">$6.00</td></tr>
+                <tr><td class="name">Extra shot / oat or soy milk</td><td class="price">+$0.80</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="menu-cat">
+            <h2>Not Coffee</h2>
+            <table class="menu-table">
+              <tbody>
+                <tr><td class="name">Loose-leaf tea (English breakfast, sencha, chamomile)</td><td class="price">$4.50</td></tr>
+                <tr><td class="name">Chai latte</td><td class="price">$5.50</td></tr>
+                <tr><td class="name">Fresh orange juice</td><td class="price">$6.00</td></tr>
+                <tr><td class="name">House-made lemonade with fig syrup</td><td class="price">$5.50</td></tr>
+                <tr><td class="name">Hot chocolate</td><td class="price">$5.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="menu-cat">
+            <h2>All-Day Kitchen</h2>
+            <table class="menu-table">
+              <tbody>
+                <tr><td class="name">Sourdough toast, cultured butter, house jam <span class="dietary">V</span></td><td class="price">$8.00</td></tr>
+                <tr><td class="name">Granola, yoghurt, seasonal fruit <span class="dietary">V</span><span class="dietary">GF</span></td><td class="price">$12.00</td></tr>
+                <tr><td class="name">Mushrooms on toast, poached egg, herbs <span class="dietary">V</span></td><td class="price">$16.00</td></tr>
+                <tr><td class="name">Fig &amp; Filter big breakfast</td><td class="price">$22.00</td></tr>
+                <tr><td class="name">Halloumi and roast-vegetable sandwich <span class="dietary">V</span></td><td class="price">$14.00</td></tr>
+                <tr><td class="name">Chicken schnitzel sandwich, slaw, pickles</td><td class="price">$16.00</td></tr>
+                <tr><td class="name">Soup of the day with sourdough (ask)</td><td class="price">$12.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="menu-cat">
+            <h2>Bakery</h2>
+            <table class="menu-table">
+              <tbody>
+                <tr><td class="name">Butter croissant <span class="dietary">V</span></td><td class="price">$4.50</td></tr>
+                <tr><td class="name">Almond croissant <span class="dietary">V</span> — until they run out</td><td class="price">$6.00</td></tr>
+                <tr><td class="name">Fig and walnut scone <span class="dietary">V</span></td><td class="price">$5.00</td></tr>
+                <tr><td class="name">Banana bread, toasted <span class="dietary">V</span><span class="dietary">GF</span></td><td class="price">$6.50</td></tr>
+                <tr><td class="name">Cookie of the day <span class="dietary">V</span></td><td class="price">$4.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="menu-foot">Prices include tax. The kitchen closes at 3:30pm; coffee and bakery run until close.</p>
+        </div>
+
+        <aside class="menu-side">
+          <img class="flat" src="images/menu-flatlay.jpg" alt="A croissant and two lattes on a wooden table, seen from above" width="1200" height="800">
+          <img class="square" src="images/latte-art.jpg" alt="Close-up of heart-shaped latte art in a Fig &amp; Filter cup" width="800" height="800">
+        </aside>
+      </div>
+    </section>
+
+    <section class="cta-block">
+      <div class="container">
+        <a class="btn btn-primary" href="catering.html">Order catering →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">Fig &amp; Filter</p>
+      <p>8 Chalk Lane (corner of Weaver Street)</p>
+      <p>Open Tuesday to Sunday, 7:30am – 5:00pm</p>
+      <p><a href="mailto:hello@figandfilter.example">hello@figandfilter.example</a></p>
+      <p><a href="tel:+15550142286">(555) 014-2286</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var toggle = document.getElementById('nav-toggle');
+      var nav = document.getElementById('site-nav');
+      var backdrop = document.getElementById('nav-backdrop');
+      function setOpen(open) {
+        if (!nav || !toggle) return;
+        nav.classList.toggle('open', open);
+        toggle.classList.toggle('open', open);
+        if (backdrop) backdrop.classList.toggle('open', open);
+        document.body.classList.toggle('no-scroll', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      }
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          setOpen(!nav.classList.contains('open'));
+        });
+        if (backdrop) {
+          backdrop.addEventListener('click', function () {
+            setOpen(false);
+          });
+        }
+        nav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            setOpen(false);
+          });
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') setOpen(false);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

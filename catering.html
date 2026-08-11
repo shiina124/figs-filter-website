@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catering — Fig &amp; Filter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Fig &amp; Filter</a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="catering.html" aria-current="page">Catering</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="visit.html">Visit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="nav-backdrop" id="nav-backdrop"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <h1>Catering</h1>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container intro-grid">
+        <div>
+          <p class="lede">We cater meetings, workshops, and office mornings within a 5km radius. Everything is made in our kitchen the same morning it's delivered.</p>
+          <p class="lede">Order by 2:00pm the day before; for the Full Spread, give us two working days.</p>
+        </div>
+        <img src="images/catering-spread.jpg" alt="A catering spread of filled croissants and canapés on serving stands" width="1200" height="800">
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Packages</h2>
+        <div class="packages-grid">
+          <article class="card">
+            <h3>The Coffee Run</h3>
+            <p class="price">$9 per person</p>
+            <p>For meetings that just need good coffee.</p>
+            <ul>
+              <li>A 2.5L flask of batch-brew filter per 8 people</li>
+              <li>Oat and dairy milk, cups, and sugar included</li>
+              <li>Add a flask of chai for $12</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>The Morning Tea</h3>
+            <p class="price">$16 per person</p>
+            <p>The one most offices reorder.</p>
+            <ul>
+              <li>Batch-brew filter as above</li>
+              <li>Two bakery items per person (croissants, scones, cookie of the day)</li>
+              <li>Seasonal fruit platter</li>
+              <li>Minimum 6 people</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>The Full Spread</h3>
+            <p class="price">$28 per person</p>
+            <p>For workshops, planning days, and celebrations.</p>
+            <ul>
+              <li>Everything in The Morning Tea</li>
+              <li>Sandwich platter (halloumi and roast vegetable, chicken schnitzel)</li>
+              <li>Fresh orange juice and house lemonade</li>
+              <li>Minimum 10 people, two working days' notice</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>How to order</h2>
+        <div class="order-block">
+          <p>Email <a href="mailto:catering@figandfilter.example">catering@figandfilter.example</a> with your date, headcount, delivery address, and any dietary needs.</p>
+          <p>We confirm within one working day. Delivery is free within 5km; we drop off, set up, and collect the kit the same afternoon.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-block">
+      <div class="container">
+        <a class="btn btn-primary" href="mailto:catering@figandfilter.example">Order catering →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">Fig &amp; Filter</p>
+      <p>8 Chalk Lane (corner of Weaver Street)</p>
+      <p>Open Tuesday to Sunday, 7:30am – 5:00pm</p>
+      <p><a href="mailto:hello@figandfilter.example">hello@figandfilter.example</a></p>
+      <p><a href="tel:+15550142286">(555) 014-2286</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var toggle = document.getElementById('nav-toggle');
+      var nav = document.getElementById('site-nav');
+      var backdrop = document.getElementById('nav-backdrop');
+      function setOpen(open) {
+        if (!nav || !toggle) return;
+        nav.classList.toggle('open', open);
+        toggle.classList.toggle('open', open);
+        if (backdrop) backdrop.classList.toggle('open', open);
+        document.body.classList.toggle('no-scroll', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      }
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          setOpen(!nav.classList.contains('open'));
+        });
+        if (backdrop) {
+          backdrop.addEventListener('click', function () {
+            setOpen(false);
+          });
+        }
+        nav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            setOpen(false);
+          });
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') setOpen(false);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
